@@ -53,3 +53,8 @@ python3 "$SKILL_ROOT/scripts/render_deck.py" --deck /app/output/presentation.ppt
 2. **确定性自检闭环**：生成或修改 `.pptx` 后，必须运行 `python scripts/verify_ppt.py <deck.pptx>`，确认无空页面、无 `TODO/placeholder` 残留且文件可正常解析打开。
 3. **审稿人视角终检**：交付前核对页序逻辑、每页单一核心论断、字体可读性与版式对齐。
 4. **异常处置**：输入材料不足或缺少指定图表时，明确标注缺失项并保留占位说明，不编造假图或假数据。
+
+
+## 触发守卫、使用增益与核心创新点
+- **触发守卫**：仅在用户要求生成或修改学术 PPT 时触发；纯论文内容问答不得擅自改写或生成 PPT。
+- **使用增益与创新点**：相比基础 Agent 易将摘要整段塞入文本框、遗漏图表或残留占位符，本 Skill 结合 `scripts/verify_ppt.py` 确定性自检与数值/图注对齐校验，确保交付即用。
