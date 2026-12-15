@@ -46,3 +46,10 @@ python3 "$SKILL_ROOT/scripts/render_deck.py" --deck /app/output/presentation.ppt
 
 `examples/synthetic_deck_spec.json` 是合成接口示例，不是正式案例答案。
  
+
+
+## 质量门禁、来源守恒与异常处置
+1. **数值与图注零改坏**：严禁整段照搬论文摘要塞满文本框；所有数值、单位、显著性与图表引用均须与原文一致，缺失信息显式标注 `not_reported`。
+2. **确定性自检闭环**：生成或修改 `.pptx` 后，必须运行 `python scripts/verify_ppt.py <deck.pptx>`，确认无空页面、无 `TODO/placeholder` 残留且文件可正常解析打开。
+3. **审稿人视角终检**：交付前核对页序逻辑、每页单一核心论断、字体可读性与版式对齐。
+4. **异常处置**：输入材料不足或缺少指定图表时，明确标注缺失项并保留占位说明，不编造假图或假数据。
